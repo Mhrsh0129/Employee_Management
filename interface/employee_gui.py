@@ -1,18 +1,15 @@
-# Import tkinter library for GUI
 import tkinter as tk
 from tkinter import ttk, messagebox
 from datetime import datetime
 from database.employee_operations import Employee
 
-# Main GUI class
+
 class EmployeeGUI:
-    
     def __init__(self, window):
         self.window = window
         self.window.title("Employee Management System")
         self.window.geometry("900x500")
         
-        # Connect to database
         try:
             self.employee = Employee()
         except Exception as error:
@@ -20,14 +17,11 @@ class EmployeeGUI:
             self.window.destroy()
             return
         
-        # Create the GUI
         self.setup()
     
     def setup(self):
-        # Title
         tk.Label(self.window, text="Employee Management System", font=("Arial", 16, "bold")).pack(pady=10)
         
-        # Buttons
         btn_frame = tk.Frame(self.window)
         btn_frame.pack(pady=5)
         tk.Button(btn_frame, text="Add", command=self.add_window, width=12).pack(side=tk.LEFT, padx=3)
@@ -35,11 +29,9 @@ class EmployeeGUI:
         tk.Button(btn_frame, text="Promote", command=self.promote_window, width=12).pack(side=tk.LEFT, padx=3)
         tk.Button(btn_frame, text="Refresh", command=self.show_employees, width=12).pack(side=tk.LEFT, padx=3)
         
-        # Table frame
         table_frame = tk.Frame(self.window)
         table_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
         
-        # Create table
         scroll_y = ttk.Scrollbar(table_frame)
         scroll_y.pack(side=tk.RIGHT, fill=tk.Y)
         
@@ -57,7 +49,6 @@ class EmployeeGUI:
         scroll_y.config(command=self.table.yview)
         scroll_x.config(command=self.table.xview)
         
-        # Set columns
         cols = {"ID": 50, "Name": 120, "Email": 150, "Phone": 100, "Position": 120, "Salary": 80, "Hire Date": 100}
         for col, width in cols.items():
             self.table.heading(col, text=col)
@@ -65,7 +56,6 @@ class EmployeeGUI:
         
         self.table.pack(fill=tk.BOTH, expand=True)
         
-        # Load data
         self.show_employees()
     
     def add_window(self):
@@ -164,11 +154,9 @@ class EmployeeGUI:
         tk.Button(win, text="Update", command=update, width=15).grid(row=3, column=0, columnspan=2, pady=20)
     
     def show_employees(self):
-        # Clear table
         for row in self.table.get_children():
             self.table.delete(row)
         
-        # Get employees
         success, data = self.employee.get_all_employees()
         
         if not success:
@@ -178,7 +166,6 @@ class EmployeeGUI:
         if not data:
             return
         
-        # Add to table
         for emp in data:
             self.table.insert("", "end", values=emp)
     

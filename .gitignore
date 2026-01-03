@@ -1,27 +1,21 @@
-# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Distribution / packaging
 .Python
 build/
 dist/
 .eggs/
 *.egg-info/
 
-# Virtual environments
 .env
 .venv
 ENV/
 venv/
 
-# IDE / editor
 .vscode/
 .idea/
 
-# Local databases / logs
 *.log
 
-# macOS
 .DS_Store
