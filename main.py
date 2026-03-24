@@ -1,11 +1,5 @@
-import tkinter as tk
-from interface.employee_gui import EmployeeGUI
-
-def main():
-    window = tk.Tk()
-    app = EmployeeGUI(window)
-    window.protocol("WM_DELETE_WINDOW", app.on_closing)
-    window.mainloop()
+import uvicorn
+from api.app import app
 
 if __name__ == "__main__":
-    main()
+    uvicorn.run("api.app:app", host="0.0.0.0", port=8000, reload=True)

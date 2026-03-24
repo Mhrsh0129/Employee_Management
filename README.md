@@ -1,43 +1,51 @@
-# Employee Management
+# Employee Management API
 
-Desktop GUI app (Tkinter + MySQL) for adding, listing, promoting, and removing employees. The app auto-creates the MySQL database and table if they do not exist.
+FastAPI + MySQL REST API for managing employees.
 
 ## Requirements
 - Python 3.10+
-- MySQL server
+- MySQL server running
 
 ## Setup
-1) Create and activate a virtual environment
-- Windows: `python -m venv .venv` then `.venv\Scripts\activate`
-- macOS/Linux: `python -m venv .venv` then `source .venv/bin/activate`
 
-2) Install dependencies
-- `pip install -r requirements.txt`
+1. Create and activate a virtual environment
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
 
-3) Configure environment
-- Copy `.env.example` to `.env`
-- Update values with your MySQL credentials
+2. Install dependencies
+   ```
+   pip install -r requirements.txt
+   ```
 
-4) Run
-- Ensure MySQL is running and accessible
-- `python main.py`
+3. Configure environment
+   - Copy `.env.example` to `.env`
+   - Fill in your MySQL credentials
 
-The app will create the `employee_management` database (or the name you set in `.env`) and the `employees` table on first run.
+4. Run
+   ```
+   python main.py
+   ```
 
-## Environment variables
-- `DB_HOST` (default: localhost)
-- `DB_USER` (default: root)
-- `DB_PASSWORD`
-- `DB_NAME` (default: employee_management)
+API will be live at `http://localhost:8000`  
+Swagger docs at `http://localhost:8000/docs`
 
-## GitHub publishing
-- Initialize: `git init -b main`
-- Stage: `git add .`
-- Commit: `git commit -m "Initial commit"`
-- Create a new repo named `Employee_management` on GitHub (public)
-- Add remote: `git remote add origin https://github.com/<your-username>/Employee_management.git`
-- Push: `git push -u origin main`
+## Environment Variables
+| Variable | Default |
+|---|---|
+| `DB_HOST` | localhost |
+| `DB_USER` | root |
+| `DB_PASSWORD` | *(required)* |
+| `DB_NAME` | employee_management |
 
-## Notes
-- Secrets are loaded from `.env` and `.env` is ignored by git.
-- The GUI runs locally; ensure network access to MySQL if the DB is remote.
+## Endpoints
+| Method | URL | Action |
+|---|---|---|
+| GET | `/employees/` | List all |
+| GET | `/employees/{id}` | Get by ID |
+| POST | `/employees/` | Add new |
+| DELETE | `/employees/{id}` | Remove |
+| PATCH | `/employees/{id}/promote` | Update position & salary |
+
+> Database and table are created automatically on first run.
